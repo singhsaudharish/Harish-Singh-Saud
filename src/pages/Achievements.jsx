@@ -49,39 +49,51 @@ export default function Achievements() {
   useEffect(() => {
     let cancelled = false;
 
-    
-  
-const fetchLeetCodeStats = async () => {
-  try {
-    const response = await fetch(
-      "/api/leetcode/saud-harish"
-    );
+    const fetchLeetCodeStats = async () => {
+      try {
+        setLeetcodeLoading(true);
+        setLeetcodeError("");
 
-    const contentType = response.headers.get("content-type");
+        const response = await fetch(
+          "/api/leetcode/saud-harish"
+        );
 
-    if (!response.ok) {
-      throw new Error(`API Error: ${response.status}`);
-    }
+        if (!response.ok) {
+          throw new Error(`API request failed: ${response.status}`);
+        }
 
-    if (!contentType?.includes("application/json")) {
-      throw new Error(
-        "API returned HTML instead of JSON. Check Vercel API deployment."
-      );
-    }
+        const contentType = response.headers.get("content-type");
 
-    const data = await response.json();
+        if (!contentType?.includes("application/json")) {
+          throw new Error("API returned HTML instead of JSON.");
+        }
 
-    console.log("LeetCode Stats:", data);
+        const data = await response.json();
 
-    setLeetCodeStats(data);
+        if (data.error) {
+          throw new Error(data.error);
+        }
 
-  } catch (error) {
-    console.error("LeetCode Fetch Error:", error);
-  }
-};
+        if (!cancelled) {
+          setLeetcode(data);
+        }
 
+      } catch (error) {
+        console.error("LeetCode Fetch Error:", error);
 
-    fetchLeetCode();
+        if (!cancelled) {
+          setLeetcodeError(error.message);
+          setLeetcode(null);
+        }
+
+      } finally {
+        if (!cancelled) {
+          setLeetcodeLoading(false);
+        }
+      }
+    };
+
+    fetchLeetCodeStats();
 
     return () => {
       cancelled = true;
@@ -109,7 +121,6 @@ const fetchLeetCodeStats = async () => {
   return (
     <section className="inner-page achievements-page">
 
-      {/* Page Heading */}
       <div className="page-heading">
         <span className="section-label">
           MY JOURNEY / MILESTONES
@@ -126,6 +137,7 @@ const fetchLeetCodeStats = async () => {
       </div>
 
       {/* Featured LeetCode Achievement */}
+
       <section className="leetcode-featured">
 
         <div className="leetcode-featured-top">
@@ -153,7 +165,6 @@ const fetchLeetCodeStats = async () => {
             <p>@saud-harish</p>
 
             <div className="leetcode-global-rank">
-
               <span>Global Rank:</span>
 
               <strong>
@@ -174,6 +185,7 @@ const fetchLeetCodeStats = async () => {
         </div>
 
         {/* Total Solved */}
+
         <div className="leetcode-main-stat">
           <div>
             <span>Total Problems Solved</span>
@@ -186,10 +198,12 @@ const fetchLeetCodeStats = async () => {
           </div>
 
           <div className="leetcode-solved-icon">
+            <Trophy size={28} />
           </div>
         </div>
 
         {/* Difficulty Breakdown */}
+
         <div className="leetcode-featured-stats">
 
           {difficulty.map((item) => (
@@ -210,16 +224,18 @@ const fetchLeetCodeStats = async () => {
         </div>
 
         {/* Footer Statistics */}
+
         <div className="leetcode-featured-footer">
 
           <div className="leetcode-rating">
+
             <div>
               <span>Acceptance Rate</span>
 
               <strong>
                 {leetcodeLoading
                   ? "..."
-                  : leetcode
+                  : leetcode?.acceptanceRate != null
                     ? `${leetcode.acceptanceRate}%`
                     : "--"}
               </strong>
@@ -244,6 +260,7 @@ const fetchLeetCodeStats = async () => {
                   : leetcode?.currentRating ?? "--"}
               </strong>
             </div>
+
           </div>
 
           <a
@@ -258,11 +275,12 @@ const fetchLeetCodeStats = async () => {
 
         </div>
 
-        {/* API Error Message */}
-        {!leetcodeLoading && !leetcode && (
+        {/* Error Message */}
+
+        {!leetcodeLoading && leetcodeError && (
           <p className="leetcode-api-note">
             Live statistics are temporarily unavailable.
-            {leetcodeError && ` ${leetcodeError}`}
+            {" "}{leetcodeError}
             {" "}Visit my LeetCode profile to see my progress.
           </p>
         )}
@@ -270,6 +288,7 @@ const fetchLeetCodeStats = async () => {
       </section>
 
       {/* Other Achievements */}
+
       <div className="other-achievements-heading">
         <div>
           <span className="section-label">
@@ -290,6 +309,7 @@ const fetchLeetCodeStats = async () => {
               className="achievement-card"
               key={item.title}
             >
+
               <div className="achievement-image">
 
                 <img
@@ -311,6 +331,7 @@ const fetchLeetCodeStats = async () => {
               </div>
 
               <div className="achievement-info">
+
                 <h3>{item.title}</h3>
 
                 <p>{item.description}</p>
@@ -319,6 +340,7 @@ const fetchLeetCodeStats = async () => {
                   <CalendarDays size={16} />
                   <span>{item.date}</span>
                 </div>
+
               </div>
 
             </article>
