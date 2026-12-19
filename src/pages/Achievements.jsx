@@ -49,55 +49,37 @@ export default function Achievements() {
   useEffect(() => {
     let cancelled = false;
 
-    async function fetchLeetCode() {
-      try {
-        setLeetcodeLoading(true);
-        setLeetcodeError("");
+    
+  
+const fetchLeetCodeStats = async () => {
+  try {
+    const response = await fetch(
+      "/api/leetcode/saud-harish"
+    );
 
-        const response = await fetch(
-          "/api/leetcode/saud-harish"
-        );
+    const contentType = response.headers.get("content-type");
 
-        if (!response.ok) {
-          throw new Error(`API request failed: ${response.status}`);
-        }
-
-        const result = await response.json();
-
-        if (result.status !== "success") {
-          throw new Error(
-            result.message || "Unable to retrieve LeetCode statistics."
-          );
-        }
-
-        const updatedStats = {
-          totalSolved: result.totalSolved ?? 0,
-          easySolved: result.easySolved ?? 0,
-          mediumSolved: result.mediumSolved ?? 0,
-          hardSolved: result.hardSolved ?? 0,
-          ranking: result.ranking ?? null,
-          acceptanceRate: result.acceptanceRate ?? 0,
-          currentRating: result.data?.currentRating ?? null,
-          activeDays: result.data?.totalActiveDays ?? 0
-        };
-
-        if (!cancelled) {
-          setLeetcode(updatedStats);
-          console.log("LeetCode Stats:", updatedStats);
-        }
-      } catch (error) {
-        console.error("LeetCode Fetch Error:", error);
-
-        if (!cancelled) {
-          setLeetcode(null);
-          setLeetcodeError(error.message);
-        }
-      } finally {
-        if (!cancelled) {
-          setLeetcodeLoading(false);
-        }
-      }
+    if (!response.ok) {
+      throw new Error(`API Error: ${response.status}`);
     }
+
+    if (!contentType?.includes("application/json")) {
+      throw new Error(
+        "API returned HTML instead of JSON. Check Vercel API deployment."
+      );
+    }
+
+    const data = await response.json();
+
+    console.log("LeetCode Stats:", data);
+
+    setLeetCodeStats(data);
+
+  } catch (error) {
+    console.error("LeetCode Fetch Error:", error);
+  }
+};
+
 
     fetchLeetCode();
 
