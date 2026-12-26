@@ -10,7 +10,7 @@ const certificates = [
     link: ""
   },
   {
-    title: "AI / Machine Learning Certificate",
+    title: "AI / Machine Learning Research Paper Certificate",
     issuer: "Galaxy Link",
     date: "November - April 2025-2026",
     image: "/images/ml.png",
