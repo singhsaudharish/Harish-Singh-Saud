@@ -19,7 +19,7 @@ const projects = [
     status: "Web Project",
     image: "/images/learnwell.png",
     demo: "https://learn-well-rho.vercel.app/",
-    github: "",
+    github: "https://github.com/singhsaudharish/LearnWell",
   },
   {
     name: "Arcade Game",

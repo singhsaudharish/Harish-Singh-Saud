@@ -2,42 +2,28 @@
 import { useEffect, useState } from "react";
 
 import {
-  Trophy,
-  Medal,
-  Star,
-  Award,
   CalendarDays,
   ExternalLink
 } from "lucide-react";
 
 const achievements = [
   {
-    title: "Academic Achievements",
-    description: "Add your academic awards, results and accomplishments.",
-    date: "September 2025",
-    image: "/images/achievement-1.jpg",
-    icon: Trophy
+    title: "Edger Codd Coding Competition",
+    description: "A coding competition held in memory of Edger Codd in my college.",
+    date: "28th November 2024",
+    image: "/images/codeC1.png",
   },
   {
-    title: "Competition Achievements",
-    description: "Add your hackathons, coding competitions and project competitions.",
-    date: "Add achievement date",
-    image: "/images/achievement-2.jpg",
-    icon: Medal
+    title: "Frank Rosenblatt Coding Competition",
+    description: "A coding competition held in memory of Frank Rosenblatt in my college.",
+    date: "29th November 2025",
+    image: "/images/codeC2.png",
   },
   {
-    title: "Project Milestones",
-    description: "Showcase important milestones from your development projects.",
-    date: "Add achievement date",
-    image: "/images/achievement-3.jpg",
-    icon: Star
-  },
-  {
-    title: "Other Achievements",
-    description: "Add awards, recognitions and extracurricular accomplishments.",
-    date: "Add achievement date",
-    image: "/images/achievement-4.jpg",
-    icon: Award
+    title: "Geoffrey Hinton Coding Competition",
+    description: "A coding competition held in memory of Geoffrey Hinton in my college.",
+    date: "5th December 2026",
+    image: "/images/codeC3.png",
   }
 ];
 
@@ -196,10 +182,6 @@ export default function Achievements() {
                 : leetcode?.totalSolved ?? "--"}
             </h3>
           </div>
-
-          <div className="leetcode-solved-icon">
-            <Trophy size={28} />
-          </div>
         </div>
 
         {/* Difficulty Breakdown */}
@@ -274,7 +256,7 @@ export default function Achievements() {
           </a>
 
         </div>
-
+ 
         {/* Error Message */}
 
         {!leetcodeLoading && leetcodeError && (
@@ -319,10 +301,6 @@ export default function Achievements() {
                     e.currentTarget.style.display = "none";
                   }}
                 />
-
-                <div className="achievement-image-icon">
-                  <Icon size={32} />
-                </div>
 
                 <span className="project-number">
                   0{index + 1}
